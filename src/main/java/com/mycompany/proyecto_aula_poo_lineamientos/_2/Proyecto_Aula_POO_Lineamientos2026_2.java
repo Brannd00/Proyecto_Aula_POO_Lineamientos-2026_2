@@ -10,7 +10,7 @@ import javax.swing.SwingUtilities;
  */
 public class Proyecto_Aula_POO_Lineamientos2026_2 {
 
-    private static final String NOMBRE_BARBERIA = "Barbería UDeC";
+    private static final String NOMBRE_BARBERIA = "Barberia UDeC";
     private static final String DIRECCION_BARBERIA = "Barrio los Alpes Mz C cll 31-e";
     private static final String TELEFONO_BARBERIA = "3001234567";
 
@@ -26,9 +26,9 @@ public class Proyecto_Aula_POO_Lineamientos2026_2 {
     }
 
     private static void cargarDatosIniciales(BarberiaControlador controlador) {
-        controlador.registrarBarbero("Anddres Gonmez", "3205551111", "Corte clasico y barba");
-        controlador.registrarBarbero("Luis Martinez", "3205552222", "Fade y diseños");
-        controlador.registrarBarbero("Camilo Rios", "3205553333", "Barba y tintes");
+        controlador.registrarBarbero("Brandon Gonmez", "3205551111", "Corte clasico y barba");
+        controlador.registrarBarbero("Miguel Martinez", "3205552222", "Fade y diseños");
+        controlador.registrarBarbero("Juan Rios", "3205553333", "Barba y tintes");
 
         controlador.registrarServicio("Corte clasico", 25000, 30, "Corte con tijera y maquina");
         controlador.registrarServicio("Arreglo de barba", 15000, 20, "Perfilado y toalla caliente");

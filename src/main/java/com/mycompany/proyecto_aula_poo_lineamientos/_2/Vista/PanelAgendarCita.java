@@ -385,10 +385,10 @@ public class PanelAgendarCita extends JPanel {
             faltan.add("tu nombre");
         }
         if (!telefonoValido()) {
-            faltan.add("un telfeno valido (solo numeros, 7 a 10 dígitos)");
+            faltan.add("un telfeno valido");
         }
         if (!correoValido()) {
-            faltan.add("un correo valido (o deja el cuadro vacio)");
+            faltan.add("un correo valido o deja el cuadro vacio)");
         }
         if (minutos == 0) {
             faltan.add("al menos un servicio");
