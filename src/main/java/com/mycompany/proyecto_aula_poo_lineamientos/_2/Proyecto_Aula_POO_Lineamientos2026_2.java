@@ -26,14 +26,14 @@ public class Proyecto_Aula_POO_Lineamientos2026_2 {
     }
 
     private static void cargarDatosIniciales(BarberiaControlador controlador) {
-        controlador.registrarBarbero("Andrés Gómez", "3205551111", "Corte clásico y barba");
-        controlador.registrarBarbero("Luis Martínez", "3205552222", "Fade y diseños");
-        controlador.registrarBarbero("Camilo Ríos", "3205553333", "Barba y tintes");
+        controlador.registrarBarbero("Anddres Gonmez", "3205551111", "Corte clasico y barba");
+        controlador.registrarBarbero("Luis Martinez", "3205552222", "Fade y diseños");
+        controlador.registrarBarbero("Camilo Rios", "3205553333", "Barba y tintes");
 
-        controlador.registrarServicio("Corte clásico", 25000, 30, "Corte con tijera y máquina");
+        controlador.registrarServicio("Corte clasico", 25000, 30, "Corte con tijera y maquina");
         controlador.registrarServicio("Arreglo de barba", 15000, 20, "Perfilado y toalla caliente");
         controlador.registrarServicio("Cejas", 8000, 10, "Perfilado de cejas");
         controlador.registrarServicio("Lavado", 10000, 10, "Lavado y masaje capilar");
-        controlador.registrarServicio("Tinte", 40000, 30, "Coloración de cabello o barba");
+        controlador.registrarServicio("Tinte", 40000, 30, "Coloracion de cabello o barba");
     }
 }
