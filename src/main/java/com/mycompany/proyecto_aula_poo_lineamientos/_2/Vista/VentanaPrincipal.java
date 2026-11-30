@@ -46,27 +46,34 @@ public class VentanaPrincipal extends JFrame {
     private final JLabel lblSubtitulo = new JLabel(" ");
     private final JButton btnVolver = new JButton("← Menu principal");
     private final PanelAgendarCita panelAgendar;
+    private final PanelClientes panelClientes;
+    private final PanelAgenda panelAgenda;
+    private final PanelReportes panelReportes;
     private final VentanaBarberos panelBarberos;
     private final VentanaPagos panelPagos;
-    
+
     public VentanaPrincipal(BarberiaControlador controlador) {
         super(controlador.getNombreBarberia());
         this.panelAgendar = new PanelAgendarCita(controlador);
+        this.panelClientes = new PanelClientes(controlador);
+        this.panelAgenda = new PanelAgenda(controlador);
+        this.panelReportes = new PanelReportes(controlador);
         this.panelBarberos = new VentanaBarberos(controlador);
         this.panelPagos = new VentanaPagos(controlador);
+   
         
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         add(crearEncabezado(controlador.getNombreBarberia()), BorderLayout.NORTH);
         add(contenedor, BorderLayout.CENTER);
 
-        agregarPantalla(MENU, "Menu principal", crearMenu());
-        agregarPantalla(CLIENTES, "Clientes", crearPantallaPendiente("Clientes"));
+        agregarPantalla(MENU, "Menú principal", crearMenu());
+        agregarPantalla(CLIENTES, "Gestión de clientes", panelClientes);
+        agregarPantalla(AGENDA, "Consultar agenda", panelAgenda);
+        agregarPantalla(REPORTES, "Reportes y estadísticas", panelReportes);
         agregarPantalla(BARBEROS, "Administración de barberos", panelBarberos);
         agregarPantalla(AGENDAR, "Agenda tu cita en 3 pasos: tus datos, tus servicios y tu turno.", panelAgendar);
-        agregarPantalla(AGENDA, "Consultar agenda", crearPantallaPendiente("Consultar agenda"));
         agregarPantalla(PAGOS, "Pagos",panelPagos);
-        agregarPantalla(REPORTES, "Reportes", crearPantallaPendiente("Reportes"));
 
         btnVolver.addActionListener(e -> mostrar(MENU));
         mostrar(MENU);
@@ -157,6 +164,13 @@ public class VentanaPrincipal extends JFrame {
         if (AGENDAR.equals(clave)) {
             panelAgendar.refrescar();
         }
+        if (CLIENTES.equals(clave)) {
+    panelClientes.refrescar();
+}
+         if (AGENDA.equals(clave)) {
+        panelAgenda.refrescar();
+    }
+        
         if (BARBEROS.equals(clave)) {
         panelBarberos.refrescar();
         }
