@@ -47,10 +47,12 @@ public class VentanaPrincipal extends JFrame {
     private final JLabel lblSubtitulo = new JLabel(" ");
     private final JButton btnVolver = new JButton("← Menú principal");
     private final PanelAgendarCita panelAgendar;
+    private final PanelClientes panelClientes;
 
     public VentanaPrincipal(BarberiaControlador controlador) {
         super(controlador.getNombreBarberia());
         this.panelAgendar = new PanelAgendarCita(controlador);
+        this.panelClientes = new PanelClientes(controlador);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -58,7 +60,8 @@ public class VentanaPrincipal extends JFrame {
         add(contenedor, BorderLayout.CENTER);
 
         agregarPantalla(MENU, "Menú principal", crearMenu());
-        agregarPantalla(CLIENTES, "Clientes", crearPantallaPendiente("Clientes"));
+        agregarPantalla(CLIENTES, "Gestión de clientes",
+        panelClientes);
         agregarPantalla(BARBEROS, "Barberos", crearPantallaPendiente("Barberos"));
         agregarPantalla(AGENDAR, "Agenda tu cita en 3 pasos: tus datos, tus servicios y tu turno.", panelAgendar);
         agregarPantalla(SERVICIOS, "Servicios", crearPantallaPendiente("Servicios"));
@@ -156,6 +159,10 @@ public class VentanaPrincipal extends JFrame {
         if (AGENDAR.equals(clave)) {
             panelAgendar.refrescar();
         }
+        if (CLIENTES.equals(clave)) {
+    panelClientes.refrescar();
+}
+        
         cartas.show(contenedor, clave);
         lblSubtitulo.setText(subtitulos.get(clave));
         btnVolver.setVisible(!MENU.equals(clave));
