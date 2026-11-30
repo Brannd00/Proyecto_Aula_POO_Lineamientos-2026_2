@@ -49,12 +49,15 @@ public class VentanaPrincipal extends JFrame {
     private final PanelAgendarCita panelAgendar;
     private final PanelClientes panelClientes;
     private final PanelAgenda panelAgenda;
+    private final PanelReportes panelReportes;
 
     public VentanaPrincipal(BarberiaControlador controlador) {
         super(controlador.getNombreBarberia());
         this.panelAgendar = new PanelAgendarCita(controlador);
         this.panelClientes = new PanelClientes(controlador);
         this.panelAgenda = new PanelAgenda(controlador);
+        this.panelReportes = new PanelReportes(controlador);
+        
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         add(crearEncabezado(controlador.getNombreBarberia()), BorderLayout.NORTH);
@@ -68,7 +71,8 @@ public class VentanaPrincipal extends JFrame {
         agregarPantalla(SERVICIOS, "Servicios", crearPantallaPendiente("Servicios"));
         agregarPantalla(AGENDA, "Consultar agenda", panelAgenda);
         agregarPantalla(PAGOS, "Pagos", crearPantallaPendiente("Pagos"));
-        agregarPantalla(REPORTES, "Reportes", crearPantallaPendiente("Reportes"));
+        agregarPantalla(REPORTES, "Reportes y estadísticas",
+        panelReportes);
 
         btnVolver.addActionListener(e -> mostrar(MENU));
         mostrar(MENU);
