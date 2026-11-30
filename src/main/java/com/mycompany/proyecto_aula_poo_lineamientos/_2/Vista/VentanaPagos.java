@@ -306,7 +306,7 @@ public class VentanaPagos extends JPanel{
 
             JOptionPane.showMessageDialog(this,
                     "Selecciona una cita.",
-                    "Selección requerida",
+                    "Seleccion requerida",
                     JOptionPane.WARNING_MESSAGE);
 
             return;

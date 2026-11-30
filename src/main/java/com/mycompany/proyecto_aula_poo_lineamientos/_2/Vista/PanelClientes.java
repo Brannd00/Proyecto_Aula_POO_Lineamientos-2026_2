@@ -30,7 +30,7 @@ public class PanelClientes extends JPanel {
     
       private final DefaultTableModel modeloTabla =
             new DefaultTableModel(
-                    new String[]{"ID", "Nombre", "Teléfono",
+                    new String[]{"ID", "Nombre", "Telefono",
                         "Correo", "Fecha de registro"}, 0) {
 
                 @Override
@@ -69,7 +69,7 @@ public class PanelClientes extends JPanel {
         campos.add(new JLabel("Nombre:"));
         campos.add(txtNombre);
 
-        campos.add(new JLabel("Teléfono:"));
+        campos.add(new JLabel("TelEfono:"));
         campos.add(txtTelefono);
 
         campos.add(new JLabel("Correo:"));

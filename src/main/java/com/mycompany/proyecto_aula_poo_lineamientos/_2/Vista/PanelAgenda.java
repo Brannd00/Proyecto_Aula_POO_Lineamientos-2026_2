@@ -73,7 +73,6 @@ public class PanelAgenda extends JPanel {
         refrescar();
     }
 
-    // FILTROS DE BUSQUEDA
 
     private JPanel crearFiltros() {
 
@@ -109,7 +108,6 @@ public class PanelAgenda extends JPanel {
         return panel;
     }
 
-    // TABLA DE CITAS
 
     private JScrollPane crearTabla() {
 
@@ -121,7 +119,6 @@ public class PanelAgenda extends JPanel {
         return new JScrollPane(tabla);
     }
 
-    // BOTONES DE OPERACIONES
 
     private JPanel crearBotones() {
 
@@ -162,7 +159,6 @@ public class PanelAgenda extends JPanel {
         }
     }
 
-    // CONSULTAR AGENDA SEGUN LOS FILTROS
 
     private void consultarAgenda() {
 
@@ -214,11 +210,10 @@ public class PanelAgenda extends JPanel {
         } catch (DateTimeException e) {
 
             mostrarError(
-                    "Ingrese una fecha válida: AAAA-MM-DD.");
+                    "Ingrese una fecha valida: AAAA-MM-DD.");
         }
     }
 
-    // CARGAR CITAS EN LA TABLA
 
     private void cargarTabla(List<Cita> citas) {
 
@@ -244,7 +239,6 @@ public class PanelAgenda extends JPanel {
         }
     }
 
-    // OBTENER CITA SELECCIONADA
 
     private Cita obtenerCitaSeleccionada() {
 
@@ -268,10 +262,9 @@ public class PanelAgenda extends JPanel {
         }
 
         throw new IllegalArgumentException(
-                "No se encontró la cita seleccionada.");
+                "No se encontro la cita seleccionada.");
     }
 
-    // VER DETALLES DE LA CITA
 
     private void verDetalles() {
 
@@ -303,7 +296,7 @@ public class PanelAgenda extends JPanel {
                         .append("\n");
             }
 
-            datos.append("\nDuración: ")
+            datos.append("\nDuracion: ")
                     .append(cita.calcularDuracionTotal())
                     .append(" minutos");
 
@@ -327,8 +320,6 @@ public class PanelAgenda extends JPanel {
         }
     }
 
-    // CANCELAR CITA
-
     private void cancelarCita() {
 
         try {
@@ -337,7 +328,7 @@ public class PanelAgenda extends JPanel {
 
             int respuesta = JOptionPane.showConfirmDialog(
                     this,
-                    "¿Está seguro de cancelar esta cita?",
+                    "¿Estaa seguro de cancelar esta cita?",
                     "Cancelar cita",
                     JOptionPane.YES_NO_OPTION);
 
@@ -357,7 +348,6 @@ public class PanelAgenda extends JPanel {
         }
     }
 
-    // FINALIZAR CITA
 
     private void finalizarCita() {
 
@@ -387,7 +377,6 @@ public class PanelAgenda extends JPanel {
         }
     }
 
-    // REPROGRAMAR CITA
 
     private void reprogramarCita() {
 
@@ -435,7 +424,7 @@ public class PanelAgenda extends JPanel {
 
         } catch (DateTimeException e) {
 
-            mostrarError("La fecha o la hora no son válidas.");
+            mostrarError("La fecha o la hora no son vaalidas.");
 
         } catch (IllegalArgumentException | IllegalStateException e) {
 
@@ -443,7 +432,6 @@ public class PanelAgenda extends JPanel {
         }
     }
 
-    // ACTUALIZAR PANTALLA
 
     public void refrescar() {
 
@@ -456,7 +444,6 @@ public class PanelAgenda extends JPanel {
         cargarTabla(controlador.listarCitas());
     }
 
-    // MOSTRAR ERRORES
 
     private void mostrarError(String mensaje) {
 

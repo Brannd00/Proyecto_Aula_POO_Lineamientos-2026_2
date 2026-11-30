@@ -43,7 +43,7 @@ public class PanelReportes extends JPanel {
 
     private final DefaultTableModel modeloTabla =
             new DefaultTableModel(
-                    new String[]{"ID", "Barbero", "Comisión"}, 0) {
+                    new String[]{"ID", "Barbero", "comision"}, 0) {
 
                 @Override
                 public boolean isCellEditable(int fila, int columna) {
@@ -67,7 +67,6 @@ public class PanelReportes extends JPanel {
         add(crearEstado(), BorderLayout.SOUTH);
     }
 
-    // FORMULARIO DE FECHAS
 
     private JPanel crearFiltros() {
 
@@ -98,7 +97,6 @@ public class PanelReportes extends JPanel {
         return panel;
     }
 
-    // PANEL DE RESULTADOS
 
     private JPanel crearResultados() {
 
@@ -127,7 +125,6 @@ public class PanelReportes extends JPanel {
         return panel;
     }
 
-    // TARJETAS DE ESTADISTICAS
 
     private JPanel crearTarjeta(String titulo, JLabel valor) {
 
@@ -147,7 +144,6 @@ public class PanelReportes extends JPanel {
         return panel;
     }
 
-    // BARRA DE PROGRESO
 
     private JPanel crearEstado() {
 
@@ -161,7 +157,6 @@ public class PanelReportes extends JPanel {
         return panel;
     }
 
-    // GENERAR REPORTES
 
     private void generarReportes() {
 
@@ -254,7 +249,6 @@ public class PanelReportes extends JPanel {
         }
     }
 
-    // MOSTRAR RESULTADOS
 
     private void mostrarResultados(LocalDate inicio, LocalDate fin) {
 
@@ -299,7 +293,6 @@ public class PanelReportes extends JPanel {
         lblCitas.setText(String.valueOf(citasAtendidas));
     }
 
-    // BLOQUEAR CONTROLES DURANTE EL PROCESAMIENTO
 
     private void bloquearControles(boolean ocupado) {
 
@@ -313,7 +306,6 @@ public class PanelReportes extends JPanel {
         progreso.setIndeterminate(ocupado);
     }
 
-    // FORMATO MONETARIO
 
     private String formatoDinero(double valor) {
 
@@ -322,7 +314,6 @@ public class PanelReportes extends JPanel {
                 "$%,.0f", valor);
     }
 
-    // LIMPIAR RESULTADOS
 
     private void limpiar() {
 
@@ -340,7 +331,6 @@ public class PanelReportes extends JPanel {
         lblEstado.setText("Seleccione un periodo.");
     }
 
-    // MOSTRAR ERRORES
 
     private void mostrarError(String mensaje) {
 
