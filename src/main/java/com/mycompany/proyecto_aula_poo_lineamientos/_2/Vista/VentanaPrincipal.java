@@ -34,7 +34,6 @@ public class VentanaPrincipal extends JFrame {
     private static final String CLIENTES = "clientes";
     private static final String BARBEROS = "barberos";
     private static final String AGENDAR = "agendar";
-    private static final String SERVICIOS = "servicios";
     private static final String AGENDA = "agenda";
     private static final String PAGOS = "pagos";
     private static final String REPORTES = "reportes";
@@ -45,11 +44,13 @@ public class VentanaPrincipal extends JFrame {
     private final JPanel contenedor = new JPanel(cartas);
     private final Map<String, String> subtitulos = new HashMap<>();
     private final JLabel lblSubtitulo = new JLabel(" ");
-    private final JButton btnVolver = new JButton("← Menú principal");
+    private final JButton btnVolver = new JButton("← Menu principal");
     private final PanelAgendarCita panelAgendar;
     private final PanelClientes panelClientes;
     private final PanelAgenda panelAgenda;
     private final PanelReportes panelReportes;
+    private final VentanaBarberos panelBarberos;
+    private final VentanaPagos panelPagos;
 
     public VentanaPrincipal(BarberiaControlador controlador) {
         super(controlador.getNombreBarberia());
@@ -57,6 +58,9 @@ public class VentanaPrincipal extends JFrame {
         this.panelClientes = new PanelClientes(controlador);
         this.panelAgenda = new PanelAgenda(controlador);
         this.panelReportes = new PanelReportes(controlador);
+        this.panelBarberos = new VentanaBarberos(controlador);
+        this.panelPagos = new VentanaPagos(controlador);
+   
         
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -64,15 +68,12 @@ public class VentanaPrincipal extends JFrame {
         add(contenedor, BorderLayout.CENTER);
 
         agregarPantalla(MENU, "Menú principal", crearMenu());
-        agregarPantalla(CLIENTES, "Gestión de clientes",
-        panelClientes);
-        agregarPantalla(BARBEROS, "Barberos", crearPantallaPendiente("Barberos"));
-        agregarPantalla(AGENDAR, "Agenda tu cita en 3 pasos: tus datos, tus servicios y tu turno.", panelAgendar);
-        agregarPantalla(SERVICIOS, "Servicios", crearPantallaPendiente("Servicios"));
+        agregarPantalla(CLIENTES, "Gestión de clientes", panelClientes);
         agregarPantalla(AGENDA, "Consultar agenda", panelAgenda);
-        agregarPantalla(PAGOS, "Pagos", crearPantallaPendiente("Pagos"));
-        agregarPantalla(REPORTES, "Reportes y estadísticas",
-        panelReportes);
+        agregarPantalla(REPORTES, "Reportes y estadísticas", panelReportes);
+        agregarPantalla(BARBEROS, "Administración de barberos", panelBarberos);
+        agregarPantalla(AGENDAR, "Agenda tu cita en 3 pasos: tus datos, tus servicios y tu turno.", panelAgendar);
+        agregarPantalla(PAGOS, "Pagos",panelPagos);
 
         btnVolver.addActionListener(e -> mostrar(MENU));
         mostrar(MENU);
@@ -129,7 +130,6 @@ public class VentanaPrincipal extends JFrame {
         p.add(crearBotonMenu("Clientes", () -> mostrar(CLIENTES)));
         p.add(crearBotonMenu("Barberos", () -> mostrar(BARBEROS)));
         p.add(crearBotonMenu("Agendar cita", () -> mostrar(AGENDAR)));
-        p.add(crearBotonMenu("Servicios", () -> mostrar(SERVICIOS)));
         p.add(crearBotonMenu("Consultar agenda", () -> mostrar(AGENDA)));
         p.add(crearBotonMenu("Pagos", () -> mostrar(PAGOS)));
         p.add(crearBotonMenu("Reportes", () -> mostrar(REPORTES)));
@@ -147,7 +147,7 @@ public class VentanaPrincipal extends JFrame {
 
     private JPanel crearPantallaPendiente(String nombre) {
         JPanel p = new JPanel(new GridBagLayout());
-        JLabel mensaje = new JLabel("La pantalla «" + nombre + "» está en construcción.");
+        JLabel mensaje = new JLabel("La pantalla «" + nombre + "» esta en construccion.");
         mensaje.setForeground(Color.GRAY);
         mensaje.setFont(mensaje.getFont().deriveFont(16f));
         p.add(mensaje);
@@ -171,6 +171,12 @@ public class VentanaPrincipal extends JFrame {
         panelAgenda.refrescar();
     }
         
+        if (BARBEROS.equals(clave)) {
+        panelBarberos.refrescar();
+        }
+        if(PAGOS.equals(clave)){
+            panelPagos.refrescar();
+        }
         cartas.show(contenedor, clave);
         lblSubtitulo.setText(subtitulos.get(clave));
         btnVolver.setVisible(!MENU.equals(clave));

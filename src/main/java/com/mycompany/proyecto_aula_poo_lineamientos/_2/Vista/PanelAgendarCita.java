@@ -116,17 +116,17 @@ public class PanelAgendarCita extends JPanel {
     private JPanel crearPasoDatos() {
         JPanel p = crearPaso("· Datos del cliente", "Escribe tus datos para poder reservar tu cita.");
         txtNombre.setToolTipText("Escribe tu nombre y apellido");
-        txtTelefono.setToolTipText("Solo números, entre 7 y 10 dígitos");
+        txtTelefono.setToolTipText("Solo numeros, entre 7 y 10 dígitos");
         txtCorreo.setToolTipText("Opcional");
-        agregarFila(p, 1, "Nombre completo *", txtNombre);
-        agregarFila(p, 2, "Teléfono * (solo números)", txtTelefono);
+        agregarFila(p, 1, "Nombre completo ", txtNombre);
+        agregarFila(p, 2, "Telefono", txtTelefono);
         agregarFila(p, 3, "Correo (opcional)", txtCorreo);
         return fijarAlto(p);
     }
 
     private JPanel crearPasoServicios() {
         JPanel p = crearPaso("· Servicios",
-                "Marca uno o más servicios. Cada cita dura máximo "
+                "Marca uno o mas servicios. Cada cita dura maxmo "
                 + BarberiaControlador.TURNO_MINUTOS + " minutos en total.");
         int fila = 1;
         for (Servicio s : servicios) {
@@ -151,9 +151,9 @@ public class PanelAgendarCita extends JPanel {
 
     private JPanel crearPasoTurno() {
         JPanel p = crearPaso("·Turno del cliente",
-                "Escoge con quién quieres atenderte, el día y la hora. Solo verás horas libres.");
+                "Escoge a tu barbero, el dia y la hora. Solo veras las horas libres.");
         agregarFila(p, 1, "Barbero", comboBarbero);
-        agregarFila(p, 2, "Día", comboDia);
+        agregarFila(p, 2, "Diea", comboDia);
         agregarFila(p, 3, "Hora", comboHora);
 
         lblDisponibilidad.setForeground(GRIS_AYUDA);
@@ -338,7 +338,7 @@ public class PanelAgendarCita extends JPanel {
         actualizandoHoras = false;
 
         if (libres == 0) {
-            lblDisponibilidad.setText("No hay horas libres ese día con este barbero. Prueba con otro día u otro barbero.");
+            lblDisponibilidad.setText("No hay horas libres ese dia con este barbero. Prueba con otro dia o con otro barbero.");
             lblDisponibilidad.setForeground(NARANJA);
         } else {
             lblDisponibilidad.setText(libres + (libres == 1 ? " hora libre" : " horas libres"));
@@ -385,15 +385,15 @@ public class PanelAgendarCita extends JPanel {
             faltan.add("tu nombre");
         }
         if (!telefonoValido()) {
-            faltan.add("un teléfono válido (solo números, 7 a 10 dígitos)");
+            faltan.add("un telfeno valido");
         }
         if (!correoValido()) {
-            faltan.add("un correo válido (o déjalo vacío)");
+            faltan.add("un correo valido o deja el cuadro vacio)");
         }
         if (minutos == 0) {
             faltan.add("al menos un servicio");
         } else if (excede) {
-            faltan.add("quitar algún servicio (máximo " + BarberiaControlador.TURNO_MINUTOS + " min)");
+            faltan.add("quitar algun servicio (maximo " + BarberiaControlador.TURNO_MINUTOS + " min)");
         }
         if (hora == null) {
             faltan.add("una hora libre");
@@ -406,7 +406,7 @@ public class PanelAgendarCita extends JPanel {
             lblFaltan.setText("<html><body style='width:205px'><b>Todo listo.</b> Pulsa «Agendar cita».</body></html>");
             lblFaltan.setForeground(VERDE);
         } else {
-            lblFaltan.setText("<html><body style='width:205px'><b>Aún falta:</b> "
+            lblFaltan.setText("<html><body style='width:205px'><b>Aun falta:</b> "
                     + esc(String.join("; ", faltan)) + ".</body></html>");
             lblFaltan.setForeground(NARANJA);
         }
@@ -455,7 +455,7 @@ public class PanelAgendarCita extends JPanel {
                 + "<b>Duración:</b> " + cita.calcularDuracionTotal() + " min<br><br>"
                 + "Te esperamos. Recuerda llegar unos minutos antes."
                 + "</body></html>";
-        JOptionPane.showMessageDialog(this, mensaje, "¡Cita agendada!", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, mensaje, "Cita Agendada", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void limpiar() {
